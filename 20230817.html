@@ -105,33 +105,29 @@ body{
 
 </body>
 <script>
-    const year = new Date().getFullYear();
-const myDate = new Date('Dec 31, 2026 23:59:59');
-console.log(myDate);
+function updateTimer() {
+    const today = new Date();
 
-// countdown
-let timer = setInterval(function() {
+    const year = Number(new Intl.DateTimeFormat('en', {
+        year: 'numeric',
+        timeZone: 'Asia/Seoul'
+    }).format(today));
 
-  // get today's date
-  const today = new Date().getTime();
+    const myDate = new Date(`${year + 1}-01-01T00:00:00+09:00`);
+    const diff = Math.max(0, myDate.getTime() - today.getTime());
 
-  // get the difference
-  const diff = myDate - today;
+    const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+    const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+    const seconds = Math.floor((diff % (1000 * 60)) / 1000);
 
-  // math
-  let days = Math.floor(diff / (1000 * 60 * 60 * 24));
-  let hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
-  let minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
-  let seconds = Math.floor((diff % (1000 * 60)) / 1000);
+    document.getElementById("days").innerHTML = days;
+    document.getElementById("hours").innerHTML = hours;
+    document.getElementById("minutes").innerHTML = minutes;
+    document.getElementById("seconds").innerHTML = seconds;
+}
 
-  // display
-  document.getElementById("days").innerHTML=days
-  document.getElementById("hours").innerHTML=hours
-  document.getElementById("minutes").innerHTML=minutes
-  document.getElementById("seconds").innerHTML=seconds
-
-
-
-}, 1);
+updateTimer();
+setInterval(updateTimer, 1000);
 </script>
 </html>
